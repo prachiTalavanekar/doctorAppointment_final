@@ -53,8 +53,8 @@ const authAdmin = async (req, res, next) => {
     req.admin = token_decode;
     next();
   } catch (error) {
-    console.log(error);
-    res.json({ success: false, message: error.message });
+    console.log(`Admin Auth Error: ${error.message}`);
+    res.json({ success: false, message: 'Not Authorized. Please login again.' });
   }
 }
 
